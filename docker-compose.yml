@@ -1,0 +1,9 @@
+services:
+  labirinto:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - GAME_PASSWORD=${GAME_PASSWORD:-}   # password d'ingresso (vuota = nessuna: usare solo in rete locale)
+      - TRUST_PROXY=${TRUST_PROXY:-0}      # metti 1 solo se dietro a un proxy inverso (legge X-Forwarded-For)
+    restart: unless-stopped
